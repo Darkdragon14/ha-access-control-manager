@@ -9,6 +9,8 @@
 
 # Installation
 
+Access Control Manager requires Home Assistant 2025.2.0 or later.
+
 ## HACS installation
 
 [![Open your Home Assistant instance and open a repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Darkdragon14&repository=ha-access-control-manager)
@@ -69,6 +71,11 @@ async def async_update_dashboard_visibility(hass: HomeAssistant) -> None:
 ```
 
 This coroutine must be awaited from Home Assistant's event loop. It does not take a user or group argument; it syncs dashboard visibility for users based on the saved ACM group dashboard permissions.
+
+ACM saves the view visibility through Home Assistant's dashboard storage, the same way the dashboard editor saves. The change is active immediately:
+
+- Dashboards open in view mode reload by themselves.
+- If the dashboard editor is open while ACM syncs, Home Assistant asks the administrator to refresh instead. Saving the dashboard without refreshing first overwrites the visibility set by ACM. To restore it, save the group's dashboard permissions in ACM again.
 
 ## Group visibility card
 
